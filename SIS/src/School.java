@@ -3,6 +3,10 @@ public class School
 	{
 		ArrayList<Student> students = new ArrayList<>();
 		
+		public void sort(int info)
+		{
+				
+		}
 		
 		public void sortByLastName()
 		{
