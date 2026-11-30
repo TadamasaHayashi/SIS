@@ -3,14 +3,18 @@ import java.io.IOException;
 import java.util.ArrayList;
 import java.util.Scanner;
 public class TxtFileReader {
-	public static void readTextFile() throws IOException {
+	public static ArrayList<Student> readTextFile() throws IOException {
 		Scanner file = new Scanner(new File("StudentsList.txt"));
+		ArrayList<Student> students = new ArrayList<>();	
 		while (file.hasNext()) {
 			String line = file.nextLine();
-			// add studet objec tot array 
-			//student object holds everything else
-			ArrayList<Student> students = new ArrayList<>();	
-			students.add(null);
+			String [] studentInfo = line.split(" ");
+			String studentFullName = studentInfo[0] + " " +studentInfo[1];
+			Class periodOne = new Class(studentInfo[2], studentInfo[3]);
+			Class periodTwo = new Class(studentInfo[4], studentInfo[5]);
+			Class periodThree = new Class(studentInfo[6], studentInfo[7]);
 		}
+		
+		return students;
 	}
 }
