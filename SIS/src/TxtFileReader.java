@@ -13,6 +13,8 @@ public class TxtFileReader {
 			Class periodOne = new Class(studentInfo[2], studentInfo[3]);
 			Class periodTwo = new Class(studentInfo[4], studentInfo[5]);
 			Class periodThree = new Class(studentInfo[6], studentInfo[7]);
+			Class[] classes = { periodOne,periodTwo, periodThree};
+			students.add (new Student(studentInfo[0], studentInfo[1], classes));
 		}
 		
 		return students;
