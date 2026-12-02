@@ -1,6 +1,7 @@
 public class SISmain {
 	public static void main(String[] args) {
 		runAdminPanel();
+		School.sort();
 	}
 
 	public static void runAdminPanel() {
