@@ -2,7 +2,7 @@ import java.util.Scanner;
 import java.util.ArrayList;
 public class School
 	{
-		ArrayList<Student> students = new ArrayList<>();
+		static ArrayList<Student> students = new ArrayList<>();
 		
 		public static void sort()
 		{
@@ -64,11 +64,43 @@ public class School
 						}
 				case 2:
 						{
+							System.out.println("How would you like to sort the GPA");
+							System.out.println("1.) Lowest to Highest");
+							System.out.println("2.) Highest to Lowest");
+							while(answer >= 4 || answer <= 0) {
+								try {
+									answer = userInput.nextInt();
+									if(answer > 4 || answer < 0)
+									{
+										System.out.println("Needs to be either 1 or 2");
+									}
+								}
+								catch (Exception e) {
+									System.out.println("Needs to be either 1 or 2");
+								}
+								userInput.next();
+							}
 							
+							sortByGPA(answer);
 						}
 				case 3:
 						{
+							System.out.println("which Period would you like to sort by?(1 - 3)");
+							while(answer >= 3 || answer <= 1) {
+								try {
+									answer = userInput.nextInt();
+									if(answer > 3 || answer < 1)
+									{
+										System.out.println("Needs to be between 1 and 3");
+									}
+								}
+								catch (Exception e) {
+									System.out.println("Needs to be between 1 and 3");
+								}
+								userInput.next();
+							}
 							
+							sortByPeriod(answer);
 						}
 				}
 		}
