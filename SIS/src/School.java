@@ -23,8 +23,14 @@ public class School
 			 {
 				 if (target.equals(student.getFirstName() + " " + student.getLastName()));
 				 {
-					
+			System.out.println("selected:" + target);
+			System.out.print(". what would you like to do?");
+			System.out.println("1. Change Grades");
+			System.out.println("2. Change Schedule");
+			String option = input.nextLine();
 				 }
+					 
+				 }
+			 System.out.println("Select a valid student.");
 			 }
 		}
-	}
