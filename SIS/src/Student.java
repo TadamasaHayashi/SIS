@@ -4,6 +4,7 @@ public class Student {
     Class[] classes;
     double gpa;
 
+    @Deprecated 
     public Student(String firstName, String lastName, String per1, String per1Grade, String per2, String per2Grade, String per3, String per3Grade) {
         this.firstName = firstName;
         this.lastName = lastName;
