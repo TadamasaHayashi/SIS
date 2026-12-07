@@ -1,4 +1,7 @@
-import java.util.*;
+
+import java.util.Scanner;
+import java.util.ArrayList;
+
 
 public class School {
 
@@ -101,7 +104,6 @@ public class School {
 							
 							sortByPeriod(answer);
 						}
-
 				switch (answer) {
 					case 1: {
 						sortByLastName();
@@ -109,6 +111,7 @@ public class School {
 					case 2: {
 						sortByFirstName();
 					}
+
 				}
 
 		}
