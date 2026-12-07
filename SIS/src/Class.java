@@ -14,5 +14,8 @@ public class Class {
 
 	public String getGrade() {
 		return grade;
+	} 
+	public void setGrade(String newGrade) {
+		grade = newGrade;
 	}
 }
