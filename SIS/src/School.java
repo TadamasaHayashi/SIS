@@ -118,17 +118,28 @@ public class School {
 	}
 
 	public void sortByLastName() {
-		String[] array = new String[students.size()];
-
-		for (Student student : students) {
-
+		for (int i = 0; i < students.size(); i ++) {
+			int minIndex = i;
+			for(int j = i + 1; j < students.size(); j++) {
+				if(students.get(i).getLastName().compareTo(students.get(j).getLastName()) > 0)
+				{
+					minIndex = j;
+				}
+			}
+		Student temp = students.get(i);
+		students.set(i, students.get(minIndex));
+		students.set(minIndex, temp);
 		}
 	}
 
 	public void sortByFirstName() {
-		String[] array = new String[students.size()];
 
-		for (Student student : students) {
+		for (int i = 0; i < students.size(); i ++) {
+			int minIndex = i;
+			for(int j = i + 1; j < students.size(); j ++)
+			{
+				
+			}
 
 		}
 	}
