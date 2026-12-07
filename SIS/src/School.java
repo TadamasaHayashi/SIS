@@ -1,65 +1,63 @@
-import java.util.Scanner;
-import java.util.ArrayList;
-public class School
-	{
-		static ArrayList<Student> students = new ArrayList<>();
-		
-		public static void sort()
-		{
-				int answer = 0;
-				Scanner userInput = new Scanner(System.in);
-				System.out.println("How would you like to sort?");
-				System.out.println("1.) By name");
-				System.out.println("2.) By GPA");
-				System.out.println("3.) By Period");
-				while(answer != 1 && answer != 2 && answer != 3) {
+import java.util.*;
+
+public class School {
+
+	ArrayList<Student> students = new ArrayList<>();
+	
+	public School () {}
+
+	public void fillStudents(ArrayList<Student> s) {
+		this.students = s;
+	}
+	
+	public School(ArrayList<Student> s) {
+		this.students = s;
+	}
+
+	public ArrayList<Student> getStudentList() {
+		return students;
+	}
+
+	public void sort() {
+		int answer = 0;
+		Scanner userInput = new Scanner(System.in);
+		System.out.println("How would you like to sort?");
+		System.out.println("1.) By name");
+		System.out.println("2.) By GPA");
+		System.out.println("3.) By Period");
+		while (answer != 1 && answer != 2 && answer != 3) {
+			try {
+				answer = userInput.nextInt();
+				if (answer > 3 || answer < 1) {
+					System.out.println("Needs to be 1, 2, or 3");
+
+				}
+			} 
+			catch (Exception e) {
+				System.out.println("Needs to be 1, 2, or 3");
+			}
+			userInput.next();
+		}
+
+		switch (answer) {
+			case 1: {
+				answer = 0;
+				System.out.println("Would you like it by:");
+				System.out.println("1.) Last Name");
+				System.out.println("2.) First Name");
+				while (answer != 1 && answer != 2) {
 					try {
 						answer = userInput.nextInt();
-						if(answer > 3 || answer < 1)
-						{
-							System.out.println("Needs to be 1, 2, or 3");
-							
+						if (answer > 2 || answer < 1) {
+							System.out.println("Needs to be 1 or 2");
+
 						}
-					}
+					} 
 					catch (Exception e) {
-						System.out.println("Needs to be 1, 2, or 3");
+						System.out.println("Needs to be 1 or 2");
 					}
 					userInput.next();
 				}
-				
-				switch(answer)
-				{
-				case 1:
-						{
-							answer = 0;
-							System.out.println("Would you like it by:");
-							System.out.println("1.) Last Name");
-							System.out.println("2.) First Name");
-							while(answer != 1 && answer != 2 ) {
-								try {
-									answer = userInput.nextInt();
-									if(answer > 2 || answer < 1)
-									{
-										System.out.println("Needs to be 1 or 2");
-										
-									}
-								}
-								catch (Exception e) {
-									System.out.println("Needs to be 1 or 2");
-								}
-								userInput.next();
-							}
-							
-							switch(answer)
-							{
-							case 1:
-									{
-										sortByLastName();
-									}
-							case 2:
-									{
-										sortByFirstName();									}
-							}
 
 						}
 				case 2:
@@ -81,7 +79,6 @@ public class School
 								userInput.next();
 							}
 							
-							sortByGPA(answer);
 						}
 				case 3:
 						{
@@ -104,63 +101,123 @@ public class School
 							
 							sortByPeriod(answer);
 						}
+
+				switch (answer) {
+					case 1: {
+						sortByLastName();
+					}
+					case 2: {
+						sortByFirstName();
+					}
 				}
+
 		}
-		
-		public static void sortByLastName()
-		{
-			String [] array = new String[students.size()];
-			
-			for(Student student : students)
-			{
-				
+	}
+
+	public void sortByLastName() {
+		String[] array = new String[students.size()];
+
+		for (Student student : students) {
+
+		}
+	}
+
+	public void sortByFirstName() {
+		String[] array = new String[students.size()];
+
+		for (Student student : students) {
+
+		}
+	}
+
+	public void sortByGPA(int gpa) {
+		String[] array = new String[students.size()];
+
+		for (Student student : students) {
+
+		}
+	}
+
+	public void sortByPeriod(int period) {
+		String[] array = new String[students.size()];
+
+		for (Student student : students) {
+
+		}
+	}
+
+	public void editStudent() {
+		Scanner input = new Scanner(System.in);
+		System.out.println("which student are you looking for?");
+		String target = input.nextLine();
+		for (Student student : students) {
+			if (target.equals(student.getFirstName() + " " + student.getLastName())) {
+				System.out.println("selected: " + target + ". what would you like to do?");
+				System.out.println("1 Change Grades");
+				System.out.println("2 Change Schedule");
+				String option = input.nextLine();
+				if (option.equals("1")) {
+					changeGrades();
+				} 
+				else if (option.equals("2")) {
+					changeShedule();
+				} 
+				else {
+					System.out.println("choose a valid option");
+					editStudent();
+				}
 			}
 		}
-		public static void sortByFirstName()
-			{
-				String [] array = new String[students.size()];
-				
-				for(Student student : students)
-				{
-					
-				}
-			}
-		public static void sortByGPA(int gpa)
-			{
-				String [] array = new String[students.size()];
-				
-				for(Student student : students)
-				{
-					
-				}
-			}
-		public static void sortByPeriod(int period)
-			{
-				String [] array = new String[students.size()];
-				
-				for(Student student : students)
-				{
-					
-				}
-			}
-		
-		public void editStudent() 
-		{
-			Scanner Input = new Scanner(System.in);
-			System.out.println("which student are you looking for?");
-			String target = Input.nextLine();
-			 for (Student student : students)
-			 {
-				 if (target.equals(student.getFirstName() + " " + student.getLastName()));
-				 {
-			System.out.println("selected:" + target);
-			System.out.print(". what would you like to do?");
-			System.out.println("1. Change Grades");
-			System.out.println("2. Change Schedule");
-			String option = input.nextLine();
-				 }
-					 
-				 }
-			 System.out.println("Select a valid student.");
-			 }
+		System.out.println("Select a valid student.");
+	}
+
+	public void changeGrades() {
+		Scanner input = new Scanner(System.in);
+		System.out.println("Which class's grade are you changing?");
+		System.out.println("1. 1st");
+		System.out.println("2. 2nd");
+		System.out.println("3. 3rd");
+		String period = input.nextLine();
+		if (period.equals("1")) {
+			System.out.println("Selected: 1st Period");
+			System.out.println("What would you like to change the grade to?");
+		} 
+		else if (period.equals("2")) {
+			System.out.println("Selected: 2nd Period");
+			System.out.println("What would you like to change the grade to?");
+		} 
+		else if (period.equals("3")) {
+			System.out.println("Selected: 3rd Period");
+			System.out.println("What would you like to change the grade to?");
+		} 
+		else {
+			System.out.println("Select an available class.");
+			changeGrades();
 		}
+	}
+
+	public void changeShedule() {
+		Scanner input = new Scanner(System.in);
+		System.out.println("Which class's schedule are you changing?");
+		System.out.println("1. 1st");
+		System.out.println("2. 2nd");
+		System.out.println("3. 3rd");
+		String period = input.nextLine();
+		if (period.equals("1")) {
+			System.out.println("Selected: 1st Period");
+			System.out.println("What would you like to change the class to?");
+		} 
+		else if (period.equals("2")) {
+			System.out.println("Selected: 2nd Period");
+			System.out.println("What would you like to change the class to?");
+		} 
+		else if (period.equals("3")) {
+			System.out.println("Selected: 3rd Period");
+			System.out.println("What would you like to change the class to?");
+		} 
+		else {
+			System.out.println("Select an available class.");
+			changeGrades();
+		}
+	}
+}
