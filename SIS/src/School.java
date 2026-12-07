@@ -60,13 +60,49 @@ public class School {
 					userInput.next();
 				}
 
-				switch (answer) {
-					case 1: {
-						sortByLastName();
-					}
-					case 2: {
-						sortByFirstName();
-					}
+						}
+				case 2:
+						{
+							System.out.println("How would you like to sort the GPA");
+							System.out.println("1.) Lowest to Highest");
+							System.out.println("2.) Highest to Lowest");
+							while(answer >= 4 || answer <= 0) {
+								try {
+									answer = userInput.nextInt();
+									if(answer > 4 || answer < 0)
+									{
+										System.out.println("Needs to be either 1 or 2");
+									}
+								}
+								catch (Exception e) {
+									System.out.println("Needs to be either 1 or 2");
+								}
+								userInput.next();
+							}
+							
+							sortByGPA(answer);
+						}
+				case 3:
+						{
+							System.out.println("which Period would you like to sort by?");
+							System.out.println("1.) First to Last");
+							System.out.println("2.) Last to First");
+							while(answer > 2 || answer < 1) {
+								try {
+									answer = userInput.nextInt();
+									if(answer > 3 || answer < 1)
+									{
+										System.out.println("Needs to be between 1 and 3");
+									}
+								}
+								catch (Exception e) {
+									System.out.println("Needs to be between 1 and 3");
+								}
+								userInput.next();
+							}
+							
+							sortByPeriod(answer);
+						}
 				}
 
 			}
