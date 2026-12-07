@@ -1,5 +1,7 @@
+
 import java.util.Scanner;
 import java.util.ArrayList;
+
 
 public class School {
 
@@ -80,7 +82,6 @@ public class School {
 								userInput.next();
 							}
 							
-							sortByGPA(answer);
 						}
 				case 3:
 						{
@@ -103,15 +104,16 @@ public class School {
 							
 							sortByPeriod(answer);
 						}
+				switch (answer) {
+					case 1: {
+						sortByLastName();
+					}
+					case 2: {
+						sortByFirstName();
+					}
+
 				}
 
-			}
-			case 2: {
-
-			}
-			case 3: {
-
-			}
 		}
 	}
 
