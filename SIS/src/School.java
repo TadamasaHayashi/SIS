@@ -85,8 +85,10 @@ public class School
 						}
 				case 3:
 						{
-							System.out.println("which Period would you like to sort by?(1 - 3)");
-							while(answer >= 3 || answer <= 1) {
+							System.out.println("which Period would you like to sort by?");
+							System.out.println("1.) First to Last");
+							System.out.println("2.) Last to First");
+							while(answer > 2 || answer < 1) {
 								try {
 									answer = userInput.nextInt();
 									if(answer > 3 || answer < 1)
