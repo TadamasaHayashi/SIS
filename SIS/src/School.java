@@ -160,10 +160,10 @@ public class School {
 				System.out.println("2 Change Schedule");
 				String option = input.nextLine();
 				if (option.equals("1")) {
-					changeGrades();
+					changeGrades(student);
 				} 
 				else if (option.equals("2")) {
-					changeShedule();
+					changeShedule(student);
 				} 
 				else {
 					System.out.println("choose a valid option");
@@ -174,7 +174,7 @@ public class School {
 		System.out.println("Select a valid student.");
 	}
 
-	public void changeGrades() {
+	public void changeGrades(Student student) {
 		Scanner input = new Scanner(System.in);
 		System.out.println("Which class's grade are you changing?");
 		System.out.println("1. 1st");
@@ -184,22 +184,53 @@ public class School {
 		if (period.equals("1")) {
 			System.out.println("Selected: 1st Period");
 			System.out.println("What would you like to change the grade to?");
+			String grade = input.nextLine().toUpperCase();
+				if (grade.length()>1) 
+				{
+				System.out.println("assign a real grade please");
+				}
+				else 
+					{
+					student.classes[0].setGrade(grade);
+					System.out.println("New grade set!");
+					}
+			
 		} 
 		else if (period.equals("2")) {
 			System.out.println("Selected: 2nd Period");
 			System.out.println("What would you like to change the grade to?");
+			String grade = input.nextLine().toUpperCase();
+				if (grade.length()>1) 
+				{
+					System.out.println("assign a real grade please");
+				}
+				else 
+					{
+					student.classes[0].setGrade(grade);
+					System.out.println("New grade set!");
+					}
 		} 
 		else if (period.equals("3")) {
 			System.out.println("Selected: 3rd Period");
 			System.out.println("What would you like to change the grade to?");
+			String grade = input.nextLine().toUpperCase();
+				if (grade.length()>1) 
+				{
+					System.out.println("assign a real grade please");
+				}
+				else 
+					{
+					student.classes[0].setGrade(grade);
+					System.out.println("New grade set!");
+					}
 		} 
 		else {
 			System.out.println("Select an available class.");
-			changeGrades();
+			changeGrades(student);
 		}
 	}
 
-	public void changeShedule() {
+	public void changeShedule(Student student) {
 		Scanner input = new Scanner(System.in);
 		System.out.println("Which class's schedule are you changing?");
 		System.out.println("1. 1st");
@@ -220,7 +251,7 @@ public class School {
 		} 
 		else {
 			System.out.println("Select an available class.");
-			changeGrades();
+			changeGrades(student);
 		}
 	}
 }
