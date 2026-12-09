@@ -289,7 +289,7 @@ public class School {
 				}
 				else 
 					{
-					student.classes[0].setGrade(grade);
+					student.classes[1].setGrade(grade);
 					System.out.println("New grade set!");
 					}
 		} 
@@ -303,7 +303,7 @@ public class School {
 				}
 				else 
 					{
-					student.classes[0].setGrade(grade);
+					student.classes[2].setGrade(grade);
 					System.out.println("New grade set!");
 					}
 		} 
@@ -320,21 +320,55 @@ public class School {
 		System.out.println("2. 2nd");
 		System.out.println("3. 3rd");
 		String period = input.nextLine();
+		
 		if (period.equals("1")) {
 			System.out.println("Selected: 1st Period");
-			System.out.println("What would you like to change the class to?");
+			System.out.println("What would you like to change the class to? (Algebra, Biology, English)");
+			String schedule = input.nextLine();
+			if (schedule.equals("English") || schedule.equals("Biology") || schedule.equals("Algebra")) 
+				{
+					student.classes[0].setClasses(schedule);
+				}
+			else 
+				{
+					System.out.println("choose an available class.");
+					changeShedule(student);
+				}
 		} 
 		else if (period.equals("2")) {
 			System.out.println("Selected: 2nd Period");
-			System.out.println("What would you like to change the class to?");
+			System.out.println("What would you like to change the class to?(Algebra, Biology, English)");
+			String schedule = input.nextLine();
+			if (schedule.equals("English") || schedule.equals("Biology") || schedule.equals("Algebra")) 
+				{
+					student.classes[1].setClasses(schedule);
+				}
+			else 
+				{
+					System.out.println("choose an available class.");
+					changeShedule(student);
+				}
+		
 		} 
 		else if (period.equals("3")) {
 			System.out.println("Selected: 3rd Period");
-			System.out.println("What would you like to change the class to?");
+			System.out.println("What would you like to change the class to?(Algebra, Biology, English)");
+			String schedule = input.nextLine();
+			if (schedule.equals("English") || schedule.equals("Biology") || schedule.equals("Algebra")) 
+				{
+					student.classes[2].setClasses(schedule);
+				}
+			else 
+				{
+					System.out.println("choose an available class.");
+					changeShedule(student);
+				}
 		} 
 		else {
 			System.out.println("Select an available class.");
-			changeGrades(student);
+			changeShedule(student);
 		}
 	}
+
+
 }
