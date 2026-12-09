@@ -61,17 +61,25 @@ public class School {
 					}
 					userInput.next();
 				}
-
-						}
+				switch (answer) {
+					case 1: {
+						sortByLastName();
+					}
+					case 2: {
+						sortByFirstName();
+					}
+				}
+			}
 				case 2:
 						{
+							answer = 0;
 							System.out.println("How would you like to sort the GPA");
 							System.out.println("1.) Lowest to Highest");
 							System.out.println("2.) Highest to Lowest");
-							while(answer >= 4 || answer <= 0) {
+							while(answer > 2 || answer < 1) {
 								try {
 									answer = userInput.nextInt();
-									if(answer > 4 || answer < 0)
+									if(answer > 2 || answer < 1)
 									{
 										System.out.println("Needs to be either 1 or 2");
 									}
@@ -82,16 +90,19 @@ public class School {
 								userInput.next();
 							}
 							
+							sortByGPA(answer);
+							
 						}
 				case 3:
 						{
+							answer = 0;
 							System.out.println("which Period would you like to sort by?");
 							System.out.println("1.) First to Last");
 							System.out.println("2.) Last to First");
 							while(answer > 2 || answer < 1) {
 								try {
 									answer = userInput.nextInt();
-									if(answer > 3 || answer < 1)
+									if(answer > 2 || answer < 1)
 									{
 										System.out.println("Needs to be between 1 and 3");
 									}
@@ -104,49 +115,121 @@ public class School {
 							
 							sortByPeriod(answer);
 						}
-				switch (answer) {
-					case 1: {
-						sortByLastName();
-					}
-					case 2: {
-						sortByFirstName();
-					}
+				
 
 				}
-
-		}
 	}
+		
+
 
 	public void sortByLastName() {
-		String[] array = new String[students.size()];
-
-		for (Student student : students) {
-
+		for (int i = 0; i < students.size(); i ++) {
+			int minIndex = i;
+			for(int j = i + 1; j < students.size(); j++) {
+				if(students.get(i).getLastName().compareTo(students.get(j).getLastName()) >= 0)
+				{
+					minIndex = j;
+				}
+			}
+		Student temp = students.get(i);
+		students.set(i, students.get(minIndex));
+		students.set(minIndex, temp);
 		}
 	}
 
 	public void sortByFirstName() {
-		String[] array = new String[students.size()];
 
-		for (Student student : students) {
-
+		for (int i = 0; i < students.size(); i ++) {
+			int minIndex = 1;
+			for(int j = i + 1; j < students.size(); j ++)
+			{
+				if(students.get(i).getFirstName().compareTo(students.get(j).getFirstName()) >= 0)
+				{
+					minIndex = j;
+				}
+			}
+			Student temp = students.get(i);
+			students.set(i, students.get(minIndex));
+			students.set(minIndex, temp);
 		}
 	}
 
 	public void sortByGPA(int gpa) {
-		String[] array = new String[students.size()];
-
-		for (Student student : students) {
-
-		}
+			if(gpa == 1)
+			{
+				for (int i = 0; i < students.size(); i ++) {
+					int minIndex = 1;
+					for(int j = i + 1; j < students.size(); j ++)
+					{
+						if(students.get(i).getGPA() >= students.get(j).getGPA)
+						{
+							minIndex = j;
+						}
+					}
+					Student temp = students.get(i);
+					students.set(i, students.get(minIndex));
+					students.set(minIndex, temp);
+				}
+			}
+			else if(gpa == 2)
+			{
+				for (int i = 0; i < students.size(); i ++) {
+					int minIndex = 1;
+					for(int j = i + 1; j < students.size(); j ++)
+					{
+						if(students.get(i).getGPA() <= students.get(j).getGPA)
+						{
+							minIndex = j;
+						}
+					}
+					Student temp = students.get(i);
+					students.set(i, students.get(minIndex));
+					students.set(minIndex, temp);
+				}
+			}
+			else
+			{
+				System.out.println("GPA error");
+			}
 	}
 
 	public void sortByPeriod(int period) {
-		String[] array = new String[students.size()];
-
-		for (Student student : students) {
-
-		}
+			if(period == 1)
+			{
+				for (int i = 0; i < students.size(); i ++) {
+					int minIndex = 1;
+					for(int j = i + 1; j < students.size(); j ++)
+					{
+						if(students.get(i).getPeriod() >= students.get(j).getPeriod)
+						{
+							minIndex = j;
+						}
+					}
+					Student temp = students.get(i);
+					students.set(i, students.get(minIndex));
+					students.set(minIndex, temp);
+				}
+			}
+			else if(period == 2)
+			{
+				for (int i = 0; i < students.size(); i ++) {
+					int minIndex = 1;
+					for(int j = i + 1; j < students.size(); j ++)
+					{
+						if(students.get(i).getPeriod() <= students.get(j).getPeriod)
+						{
+							minIndex = j;
+						}
+					}
+					Student temp = students.get(i);
+					students.set(i, students.get(minIndex));
+					students.set(minIndex, temp);
+				}
+			}
+			else
+			{
+				System.out.println("Period placement error");
+			}
 	}
 
 	public void editStudent() {
