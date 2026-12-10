@@ -3,7 +3,6 @@ public class Student {
     String lastName;
     Class[] classes;
 
-    @Deprecated 
     public Student(String firstName, String lastName, String per1, String per1Grade, String per2, String per2Grade, String per3, String per3Grade) {
         this.firstName = firstName;
         this.lastName = lastName;
@@ -36,6 +35,10 @@ public class Student {
         return calcGPA(this.classes);
     }
 
+    public Class[] getClasses() {
+        return classes;
+    }
+
     private double calcGPA(Class[] classes) {
         return calcGPA(classes[0].getGrade(), classes[1].getGrade(), classes[2].getGrade());
     }
@@ -44,7 +47,7 @@ public class Student {
         String val = per1;
         double total = 0.0;
         for (int i = 0; i < 3; i++) {
-            switch (val.substring(0,1).toLowerCase()) {
+            switch (val.substring(0, 1).toLowerCase()) {
                 case "a":
                     total += 4.0;
                     break;
@@ -61,19 +64,22 @@ public class Student {
                     total += 0.0;
                     break;
             }
-            if (val.length() > 1) {
+            if (val.length() > 1 && (!val.equalsIgnoreCase("A+") && !val.substring(0,1).equalsIgnoreCase("F"))) {
                 switch (val.substring(1)) {
                     case "+":
-                        if (!val.substring(0,1).equals("a")) total += 0.3;
+                        total += 0.3;
                         break;
                     case "-":
-                        if (!val.substring(0,1).equals("d")) total -= 0.3;
+                        total -= 0.3;
                         break;
                 }
             }
-            if (i == 0) val = per2;
-            if (i == 1) val = per3;
+            if (i == 0)
+                val = per2;
+            if (i == 1)
+                val = per3;
         }
-        return (long) ((total / 3 > 4.0 ? 4.0 : total / 3) * 10) / 10.0;
+        double average = Math.min(4.0, total / 3.0);
+        return Math.round(average * 100.0) / 100.0;
     }
 }
