@@ -9,7 +9,7 @@ public class SISmain {
 	}
 
 	public static void runAdminPanel(School school) {
-		try (Scanner userIntInput = new Scanner(System.in)) {
+		Scanner userIntInput = new Scanner(System.in);
 			TxtFileReader studentInfoReader = new TxtFileReader();
 			SearchEngine search = new SearchEngine();
 
@@ -25,6 +25,7 @@ public class SISmain {
 				System.out.println("File not found\n Exception: " + e);
 			}
 
+			int option = 0;
 			while (true) {
 				System.out.println("What would you like to do?\r\n"
 						+ " 1) Add or delete a student\r\n"
@@ -32,7 +33,6 @@ public class SISmain {
 						+ " 3) Sort students\r\n"
 						+ " 4) List Students\r\n"
 						+ " 5) End Program\r");
-				int option = 0;
 				try {
 					option = userIntInput.nextInt();
 				} 
@@ -59,7 +59,7 @@ public class SISmain {
 						}
 					}
 					if (option == 1) {
-						try (Scanner input = new Scanner(System.in)) {
+						Scanner input = new Scanner(System.in);
 							System.out.println("Please input first name");
 							String fn = validInputTest(input);
 							System.out.println("Please input last name");
@@ -83,7 +83,7 @@ public class SISmain {
 					}
 					else if (option == 2) {
 						System.out.println("Who would you like to remove?");
-						try (Scanner input = new Scanner(System.in)) {
+						Scanner input = new Scanner(System.in);
 							String name = "";
 							while (name.equals("")) {							
 								String enteredName = input.nextLine();
@@ -106,10 +106,10 @@ public class SISmain {
 									name = "";
 								}
 							}
-						}
+						
 					}
-				}
-				else if (option == 2) {
+				
+				if (option == 2) {
 					school.editStudent();
 				} 
 				else if (option == 3) {
@@ -126,7 +126,6 @@ public class SISmain {
 					System.out.println("Invalid Option. Try again");
 				}
 			}
-		}
 	}
 
 	public static void printStudents(School school) {
