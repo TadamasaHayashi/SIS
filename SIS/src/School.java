@@ -85,6 +85,7 @@ public class School {
 				}
 				break;
 			}
+
 			case 2: {
 				answer = 0;
 				System.out.println("How would you like to sort the GPA");
@@ -96,6 +97,7 @@ public class School {
 						if (answer > 2 || answer < 1) {
 							System.out.println("Needs to be either 1 or 2");
 							userInput.next();
+
 						}
 					} catch (Exception e) {
 						System.out.println("Needs to be either 1 or 2");
@@ -146,11 +148,7 @@ public class School {
 	}
 
 	public void sortByPeriod(String period) {
-		List<Student> studentList = students.stream().filter(s -> s.getClasses()[0].getName().equals(period)).sorted(Comparator.comparing(Student::getLastName)).collect(Collectors.toList());
-		studentList.addAll(students.stream().filter(s -> s.getClasses()[1].getName().equals(period)).sorted(Comparator.comparing(Student::getLastName)).collect(Collectors.toList()));
-		studentList.addAll(students.stream().filter(s -> s.getClasses()[2].getName().equals(period)).sorted(Comparator.comparing(Student::getLastName)).collect(Collectors.toList()));
-		studentList.addAll(students.stream().filter(s -> (int)Arrays.stream(s.getClasses()).filter(c -> !c.getName().equals(period)).count() == 0).sorted(Comparator.comparing(Student::getLastName)).collect(Collectors.toList()));
-		students = studentList;
+			
 	}
 
 	public void editStudent() {
