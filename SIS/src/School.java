@@ -95,25 +95,25 @@ public class School {
 						}
 				case 3:
 						{
-							answer = 0;
-							System.out.println("which Period would you like to sort by?");
-							System.out.println("1.) First to Last");
-							System.out.println("2.) Last to First");
-							while(answer > 2 || answer < 1) {
+							String stringAnswer = "";
+							System.out.println("which Period(class) would you like to sort by?");
+							while(stringAnswer.equals("")) {
 								try {
-									answer = userInput.nextInt();
-									if(answer > 2 || answer < 1)
+									stringAnswer = userInput.nextLine();
+									if(!stringAnswer.equals("Biology") || !stringAnswer.equals("English") || !stringAnswer.equals("Algebra"))
 									{
-										System.out.println("Needs to be between 1 and 3");
+										System.out.println("Needs to be an actual class(ie: Biology or English)");
+										stringAnswer = "";
 									}
 								}
 								catch (Exception e) {
-									System.out.println("Needs to be between 1 and 3");
+									System.out.println("Needs to be the name of a class");
+									stringAnswer = "";
 								}
-								userInput.next();
+								userInput.nextLine();
 							}
 							
-							sortByPeriod(answer);
+							sortByPeriod(stringAnswer);
 						}
 				
 
@@ -193,43 +193,8 @@ public class School {
 			}
 	}
 
-	public void sortByPeriod(int period) {
-			if(period == 1)
-			{
-				for (int i = 0; i < students.size(); i ++) {
-					int minIndex = 1;
-					for(int j = i + 1; j < students.size(); j ++)
-					{
-						if(students.get(i).getPeriod() >= students.get(j).getPeriod)
-						{
-							minIndex = j;
-						}
-					}
-					Student temp = students.get(i);
-					students.set(i, students.get(minIndex));
-					students.set(minIndex, temp);
-				}
-			}
-			else if(period == 2)
-			{
-				for (int i = 0; i < students.size(); i ++) {
-					int minIndex = 1;
-					for(int j = i + 1; j < students.size(); j ++)
-					{
-						if(students.get(i).getPeriod() <= students.get(j).getPeriod)
-						{
-							minIndex = j;
-						}
-					}
-					Student temp = students.get(i);
-					students.set(i, students.get(minIndex));
-					students.set(minIndex, temp);
-				}
-			}
-			else
-			{
-				System.out.println("Period placement error");
-			}
+	public void sortByPeriod(String period) {
+			
 	}
 
 	public void editStudent() {
