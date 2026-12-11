@@ -3,8 +3,8 @@ public class Class {
 	String name;
 	String grade;
 	String classes;
-	
-	public Class (String name, String grade) {
+
+	public Class(String name, String grade) {
 		this.name = name;
 		this.grade = grade;
 	}
@@ -15,14 +15,13 @@ public class Class {
 
 	public String getGrade() {
 		return grade;
-	} 
+	}
+
 	public void setGrade(String newGrade) {
 		grade = newGrade;
 	}
-	public String getClasses() {
-		return classes;
-	} 
-	public void setClasses(String newClasses) {
-		grade = newClasses;
+
+	public void setName(String name) {
+		this.name = name;
 	}
 }
