@@ -39,15 +39,6 @@ public class Student {
         return classes;
     }
 
-    public int getPeriodIndex(String period) {
-		for (int i = 0; i < classes.length; i++) {
-			if (classes[i].getName().equals(period)) {
-				return i;
-			}
-		}
-		return -1;
-	}
-
     private double calcGPA(Class[] classes) {
         return calcGPA(classes[0].getGrade(), classes[1].getGrade(), classes[2].getGrade());
     }
